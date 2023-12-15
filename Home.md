@@ -4,3 +4,18 @@ Things I'd like to work on:
 
 - Importing Login's GitLab json (https://github.com/18F/identity-devops/tree/main/doc/compliance) into Oscal-Pydantic
 - Defining the SSP with Pydantic and exporting as syntacticaly identical json.
+
+# Notes
+
+## 2023-12-14
+
+I earlier set this up with `venv` so to get restarted:
+
+```sh
+source venv_name/bin/activate
+python3 ssp.py
+```
+
+Tools notes
+
+https://github.com/GoComply/fedramp seems to be OSS Word generator...
