@@ -19,3 +19,12 @@ python3 ssp.py
 Tools notes
 
 https://github.com/GoComply/fedramp seems to be OSS Word generator...
+
+# 2023-12-20 
+
+Today - 11 am with Fen
+09:05:25 working on v2
+- [ ] Set up to run tests
+- [ ] Run them
+- [ ] Add a failing test
+- [ ] Connect with Robert on GChat
