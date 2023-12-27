@@ -118,4 +118,38 @@ The key sections are:
 * system characteristics
     * Ids, 
 * inventory is a section of the SSP(!)
-* the e
+* the controls in the template are the XX-1s, except also: AC-2 and SI-8.
+
+### Coding thoughts
+
+I'm having a hard time getting started with coding. I'm not sure what's 
+lacking from the what's currently implemented vs. the data model.
+
+### Reading/watching thoughs
+
+- [ ] Google Cloud approach to adopting OSCAL internally and for their customers around the world (FedRAMP and DISA included) . Phil Venables and his team presented in May 2023 at our OSCAL conference.
+### Coding thoughts
+
+I'm having a hard time getting started with coding. I'm not sure what's 
+lacking from the what's currently implemented vs. the data model.
+
+RS says catalogs are now done, but nothing else.
+
+```python
+from oscal_pydantic import document
+with open("./tests/resources/NIST_SP-800-53_rev5_catalog.json") as catalog_file:
+  catalog_bytes = catalog_file.read()
+test_catalog = document.Document.model_validate_json(catalog_bytes)  
+
+test_catalog.catalog.controls # empty
+test_catalog.catalog.metadata
+test_catalog.catalog.groups # huge
+group_ac = test_catalog.catalog.groups.pop(0)
+ac1 = group_ac.pop(0)
+```
+
+### Reading/watching thoughs
+
+- [ ] Google Cloud approach to adopting OSCAL internally and for their
+  customers around the world (FedRAMP and DISA included) . Phil Venables and
+  his team presented in May 2023 at our OSCAL conference.
