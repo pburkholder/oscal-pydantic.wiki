@@ -57,3 +57,65 @@ I have in VScode installed `python` and enabled
 python.testing.pytestEnabled to true, following RS's suggestion.
 
 
+### Conversation with Fen of CivicActions
+
+
+Fen uses (used) the cloud.gov cg-compliance-docs - see https://github.com/CivicActions/compliance-docs
+
+Fen in 2016 wrote an SSP by hand and swore it would be the last time.
+
+SSP-toolkit has been leveraged 7 or 8 times for DoD, D. Education, HHS. 
+
+Component examples:
+- AWS
+- Drupal
+  - Password module
+
+Some automated evidence gathering using Ansible is in place, but not in GitHub.
+Tools include ZAP, OpenScap, port scans, priv user checks
+
+AJ and Fen agree than the way SSPs are done is just wrong. It's an analog solution to
+a digital problem. Screenshots could be obsolete w/in minutes of capture. Too many
+controls are not subject to automated assessment. If they can't be continually assessed
+they're kind of useless.
+
+Controls like PS family could refer to an existing document, with signatures by X & Y, within 
+the last Z months.
+
+ssp-template to oscal: Reads final SSP as YAML, convert to pydantic, then to valid OSCAL. Component
+assembly done upstream with openControl.
+
+OSCAL-based component-ization is hard, since the it won't account for local tailoring of 800-53.
+
+Fen agrees there's promise in the notion of a project like OSCAL Pydantic to write controls
+in Python, and then use the inherent composability/inheritance of actual code.
+
+Mitre has a rich library of InSpec (and OSCAL?). Heimdal?
+
+## 2023-12-27
+
+### Some notes the FedRAMP SSP OSCAL Template
+
+I finally dug into what an OSCAL SSP looks like.
+
+* All the controls are provided by Components
+* "The System" is a component
+* The leveraged IaaS is a component
+* The external services are components
+    * In the example, there's an external email service
+* Any service with port/protocol is a component
+* all cryptomodules are components
+
+If my logging service is a component, I think we would nest its crypto module
+with the logging service
+
+The key sections are:
+
+* metadata
+* import-profile
+    * Which baseline (profile) we're being evaluated against, e,g. FedRAMP®
+      Moderate r5
+* system characteristics
+    * Ids, 
+* inventory is a section of the SSP(!)
+* the e
