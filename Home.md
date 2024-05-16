@@ -9,12 +9,6 @@ Things I'd like to work on:
 
 ## 2023-12-14 &amp; 2024-05-16
 
-I earlier set this up with `venv` so to get restarted:
-
-```sh
-source venv_name/bin/activate
-python3 ssp.py
-```
 
 More detailed steps on MacOS 14, assuming 3.11 is installed. Python 3.12 has
 `typing.TypVar` issues that aren't in 3.11.
@@ -41,10 +35,14 @@ The `python ssp.py` emits this:
 While this admittedly is just a single atom of the complex protein that's an SSP, 
 it has me wondering whether one could structure an SSP etc as python
 libraries that one can import or inherit from in a way that's more tractable
-than dealing with reams of json/yaml/xml. And whether common boilerplat
-in a document could be generated from simple functions instead otherwise
+than dealing with reams of json/yaml/xml. And whether common boilerplate
+in a document could be generated from simple functions instead of otherwise
 pasted in.
 
+
+--
+
+# Everything below are just my own notes and musings....
 
 
 ### Tools notes
