@@ -7,7 +7,7 @@ Things I'd like to work on:
 
 # Notes
 
-## 2023-12-14
+## 2023-12-14 &amp; 2024-05-16
 
 I earlier set this up with `venv` so to get restarted:
 
@@ -16,10 +16,12 @@ source venv_name/bin/activate
 python3 ssp.py
 ```
 
-More detailed steps on MacOS 14
+More detailed steps on MacOS 14, assuming 3.11 is installed. Python 3.12 has
+`typing.TypVar` issues that aren't in 3.11.
 
 ```shell
-git clone 
+git clone git@github.com:pburkholder/oscal-pydantic.git
+cd oscal-pydantic
 alias python=python3.11
 alias pip=pip3.11
 python -m venv oscal-pydantic-env
@@ -27,13 +29,29 @@ source oscal-pydantic-env/bin/activate
 pip install -r requirements.txt
 pip install oscal_pydantic
 python ssp.py
+deactivate
 ```
 
-Tools notes
+The `python ssp.py` emits this:
+
+```json
+{"statement_id": "au_01_smt", "uuid": "f7735e4e-9e13-5b38-998d-1c79b70d4dc2", "props": null, "links": null, "responsible_roles": null, "by_components": null, "remarks": "This is a remark"}
+```
+
+While this admittedly is just a single atom of the complex protein that's an SSP, 
+it has me wondering whether one could structure an SSP etc as python
+libraries that one can import or inherit from in a way that's more tractable
+than dealing with reams of json/yaml/xml. And whether common boilerplat
+in a document could be generated from simple functions instead otherwise
+pasted in.
+
+
+
+### Tools notes
 
 https://github.com/GoComply/fedramp seems to be OSS Word generator...
 
-# 2023-12-20 
+## 2023-12-20 
 
 Today - 11 am with Fen
 09:05:25 working on v2
