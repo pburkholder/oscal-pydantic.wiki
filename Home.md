@@ -16,6 +16,19 @@ source venv_name/bin/activate
 python3 ssp.py
 ```
 
+More detailed steps on MacOS 14
+
+```shell
+git clone 
+alias python=python3.11
+alias pip=pip3.11
+python -m venv oscal-pydantic-env
+source oscal-pydantic-env/bin/activate
+pip install -r requirements.txt
+pip install oscal_pydantic
+python ssp.py
+```
+
 Tools notes
 
 https://github.com/GoComply/fedramp seems to be OSS Word generator...
@@ -153,3 +166,5 @@ ac1 = group_ac.pop(0)
 - [ ] Google Cloud approach to adopting OSCAL internally and for their
   customers around the world (FedRAMP and DISA included) . Phil Venables and
   his team presented in May 2023 at our OSCAL conference.
+
+
